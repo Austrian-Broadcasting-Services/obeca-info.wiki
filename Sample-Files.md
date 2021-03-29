@@ -1,4 +1,4 @@
-In order to support application developers as well as OBECA contributors for testing their improvements, ORS captured sample files ("raw data" = digitized I/Q data at [LimeSDR Mini]() output). You can also capture file using the [capture command of the Receive Process](receive-process#Capture-and-running-of-sample-files).
+In order to support application developers as well as OBECA contributors for testing their improvements, ORS captured sample files ("raw data" = digitized I/Q data at [LimeSDR Mini](https://www.crowdsupply.com/lime-micro/limesdr-mini/) output). You can also capture file using the [capture command of the Receive Process](receive-process#Capture-and-running-of-sample-files).
 
 10 MHz bandwidth, Modulation Coding Schemes 9 (QPSK), 16 (16QAM) and 26 (64QAM) with payloads HLS and RTP:<br />
 * [10MHz_MCS9_HLS_q4a_1.2](https://obeca-testdaten.s3.eu-central-1.amazonaws.com/10MHz_MCS9_HLS_q4a_1.2.raw) (18.1 GB)

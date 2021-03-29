@@ -13,6 +13,6 @@ In order to support application developers as well as OBECA contributors for tes
 * [5MHz_MCS16_RTP_3.5](https://obeca-testdaten.s3.eu-central-1.amazonaws.com/5MHz_MCS16_RTP_3.5.raw) (17.0 GB)
 * [5MHz_MCS16_RTP_3.5_HLS_q4a_1.2](https://obeca-testdaten.s3.eu-central-1.amazonaws.com/5MHz_MCS16_RTP_3.5_HLS_q4a_1.2.raw) (16.2 GB)
 
-> Note: The sample files were captured in Feburary 2021 directly on the transmitter output. An mp4 file of the movie [Big Buck Bunny]() (published under open source movie under Creative Commons Attribution 3.0 license) was looped to create RTP and HLS streams. Play duration of each sample file is 2-4 minutes.
+> Note: The sample files were captured in Feburary 2021 directly on the transmitter output. An mp4 file of the movie [Big Buck Bunny](www.bigbuckbunny.org) (published under the [Creative Commons Attribution 3.0 license](https://creativecommons.org/licenses/by/3.0/), (c) copyright 2008, Blender Foundation / [www.bigbuckbunny.org](www.bigbuckbunny.org)) was looped to create RTP and HLS streams. Play duration of each sample file is 2-4 minutes.
 
 If you need any further sample files, please get in contact with us **[obeca@ors.at](mailto:obeca.ors.at)**.

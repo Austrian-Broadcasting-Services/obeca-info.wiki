@@ -1,4 +1,4 @@
-In order to support application developers as well as OBECA contributors for testing their improvements, ORS captured sample files ("raw data" = digitized I/Q data at [LimeSDR Mini](https://www.crowdsupply.com/lime-micro/limesdr-mini/) output). You can also capture file using the [capture command of the Receive Process](receive-process#Capture-and-running-of-sample-files).
+In order to support application developers as well as OBECA contributors for testing their improvements, ORS captured sample files ("raw data" = digitized I/Q data at [LimeSDR Mini](https://www.crowdsupply.com/lime-micro/limesdr-mini/) output) directly from a 5G BC transmitter. You can also capture sample files using the [capture command of the Receive Process](receive-process#Capture-and-running-of-sample-files).
 
 10 MHz bandwidth, Modulation Coding Schemes 9 (QPSK), 16 (16QAM) and 26 (64QAM) with payloads HLS and RTP:<br />
 * [10MHz_MCS9_HLS_q4a_1.2](https://obeca-testdaten.s3.eu-central-1.amazonaws.com/10MHz_MCS9_HLS_q4a_1.2.raw) (18.1 GB)
@@ -15,4 +15,4 @@ In order to support application developers as well as OBECA contributors for tes
 
 > Note: The sample files were captured in Feburary 2021 directly on the transmitter output. An mp4 file of the movie [Big Buck Bunny](https://www.bigbuckbunny.org) (published under the [Creative Commons Attribution 3.0 license](https://creativecommons.org/licenses/by/3.0/), (c) copyright 2008, Blender Foundation / [www.bigbuckbunny.org](https://www.bigbuckbunny.org)) was looped to create RTP and HLS streams. Play duration of each sample file is 2-4 minutes.
 
-If you need any further sample files, please get in contact with us **[obeca@ors.at](mailto:obeca.ors.at)**.
+If you need any further sample files, please get in contact with us **[obeca@ors.at](mailto:obeca@ors.at)**.

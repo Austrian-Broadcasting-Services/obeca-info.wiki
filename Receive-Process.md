@@ -14,7 +14,7 @@ The *Receive Process* builds the lower part of OBECA. Its main task is to conver
 
 <p align="center"><img src="https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/concept-rp.png"></p>
 
-In case you have any **questions**, need **support** during installation/running OBECA or simply want to **contribute** to the project, please contact **[obeca@ors.at](mailto:obeca.ors.at)**.
+In case you have any **questions**, need **support** during installation/running OBECA or simply want to **contribute** to the project, please contact **[obeca@ors.at](mailto:obeca@ors.at)**.
 
 ***
 ## How it works

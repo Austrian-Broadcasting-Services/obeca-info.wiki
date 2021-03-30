@@ -12,7 +12,7 @@ OBECA consists of four different repositories:
 * **[Receive Process](Receive-Process)** [Repository](https://github.com/Austrian-Broadcasting-Services/obeca-receive-process) [v1.0](Release-Information)
 * **[Gateway Process](Gateway-Process)** [not released yet](Release-Information)
 * **[Application Process](Application-Process)** [not released yet](Release-Information)
-* **[Basic GUI](GUI-Process)** [Repository](https://github.com/Austrian-Broadcasting-Services/obeca-gui) [v1.0](Release-Information)
+* **[Basic GUI](GUI)** [Repository](https://github.com/Austrian-Broadcasting-Services/obeca-gui) [v1.0](Release-Information)
 
 <p align="center"><img src="https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/concept.png"></p>
 
@@ -22,5 +22,5 @@ In case you have any **questions**, need **support** during installation/running
 ***
 ## Quickstart
 1. Check the [hardware & SDR requirements](Hardware-Requirements) (see our [reference setups](Hardware-Requirements#reference-setups))
-3. [Install](Receive-Process#installation) the *Receive Process* (optional: [install](GUI#installation) the *GUI Process*)
-4. [Run](Receive-Process#run-the-receive-process) the *Receive Process* (optional: [use](GUI#run-the-gui) the *GUI Process*)
+3. [Install](Receive-Process#installation) the *Receive Process* (optional: [install](GUI#installation) the *GUI*)
+4. [Run](Receive-Process#run-the-receive-process) the *Receive Process* (optional: [use](GUI#run-the-gui) the *GUI*)

@@ -1,5 +1,4 @@
-[Home & Quickstart](Home)<br />
-[General information](General-Information)<br /><br />
+[Home & Quickstart](Home)<br /><br />
 [Receive Process](Receive-Process)<br />
 [Gateway Process](Gateway-Process)<br />
 [Application Process](Application-Process)<br />

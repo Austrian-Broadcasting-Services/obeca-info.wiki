@@ -3,7 +3,7 @@
 It is hard to define system requirements because these depend e.g. on bandwidth (e.g., 5, 8, 10 MHz), modulation coding scheme and other parameters. Generally, a CPU with 4 cores and 8 threads, 16 GB RAM and - in case a SDR and not just sample files are used - an USB 3.0 port is necessary. Furthermore, HDMI, Wifi, LAN and sufficient SSD space (for sample files,...) is recommended.
 
 If you want to be sure that everything is working, we recommend to use our reference system.
-> **Note** We would appreciate if you let us know about your setup to list it below. Drop us a mail ([obeca@ors.at](mailto:obeca@ors.at)) or add it to our [discussion site](../discussions).
+> **Note** We would appreciate if you let us know about your setup to list it below. Drop us a mail [obeca@ors.at](mailto:obeca@ors.at).
 
 ## Supported SDR
 To use OBECA in a live setup a SDR (software defined radio) is required.
@@ -16,7 +16,7 @@ With the [upcoming release](Release-Information), OBECA *Receive Process* will s
 
 ## OS
 We recommend to use [Ubuntu 20.04 LTS (64 bit)](https://ubuntu.com/), but if you build everything from source, also other OS should work (e.g., Ubuntu 18, Debian, Raspbian...)
-> **Note** We would appreciate if you let us know about your setup to list it below. Drop us a mail ([obeca@ors.at](mailto:obeca@ors.at)) or add it to our [discussion site](../discussions).
+> **Note** We would appreciate if you let us know about your setup to list it below. Drop us a mail [obeca@ors.at](mailto:obeca@ors.at).
 
 ## Reference setups
 ### OBECA/ORS system
@@ -36,7 +36,7 @@ The full specification of the Intel NUC can be found [here](https://ark.intel.co
 
 If you want to fully integrate the SDR into the NUC as seen on the picture above: [OBECA ORS casing](https://github.com/johannmika/obeca-ors-casing)
 #### Testcases
-OBECA/ORS system was tested live, with sample files, with bandwidths 5, 8 and 10 MHz, SCS ??? and modulation coding schemes (MCS) 1-26 with 2 services (RTP, HLS). Max CPU (2 services, 10 MHz, MCS26) was below 60%.
+OBECA/ORS system was tested live, with sample files, with bandwidths 5, 8 and 10 MHz, SCS 1.25 and 7.5 kHz and modulation coding schemes (MCS) 1-26 with multiple services (RTP, HLS). Max CPU (2 services, 10 MHz, MCS26) was below 60%.
 ### VM
 #### Specs
 Ubuntu 20 with Hyper-V on Windows 10.

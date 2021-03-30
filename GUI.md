@@ -33,6 +33,6 @@ DISPLAY=:0 python3 obeca-gui.py
 
 ## Screenshots
 Below are some screenshots showing what the GUI looks like on a 7" touch display.
-<p align="center"><img src="https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/obeca-gui-0.png"></p>
-<p align="center"><img src="https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/obeca-gui-1.png"></p>
+<p align="center"><img src="https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/gui-screen-empty.png"></p>
+<p align="center"><img src="https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/gui-screen-data.png"></p>
 

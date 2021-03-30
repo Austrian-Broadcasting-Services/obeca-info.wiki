@@ -402,7 +402,7 @@ restful_api:
 }
 ````
 
-**Attention:** without a corresponding change in ofr_gui.py, this will break the GUI, which also relies on the REST API.
+**Attention:** without a corresponding change in ``/usr/share/obeca/obeca-gui.py``, this will break the GUI, which also relies on the REST API.
 
 #### Switching to http (no SSL)
 

@@ -19,7 +19,7 @@ In case you have any **questions**, need **support** during installation/running
 ***
 ## How it works
 The main components of the *Receive Process* are implemented as modules for a better overview and to easier improve parts later: 
-* Reception of I / Q data from the Lime SDR Mini, for test purposes the real data can be replaced with data from a previously recorded sample file 
+* Reception of I/Q data from the Lime SDR Mini, for test purposes the real data can be replaced with data from a previously recorded sample file 
 * PHY: synchronization, OFDM demodulation, channel estimation, decoding of the physical control and user data channels 
 * MAC: evaluation of DCI , CFI, SIB and MIB. Decoding of MCCH and MTCH 
 * Read out settings from the configuration file
@@ -31,12 +31,12 @@ The main components of the *Receive Process* are implemented as modules for a be
 
 ### OBECA uses srsLTE as library
 The *Receive Process* is implemeted as a standalone C++ application which uses some parts of the [srsLTE](https://github.com/srsLTE/srsLTE) library. In order to use FeMBMS, functional extensions and adjustments in srsLTE are necessary:
-* phy/ch_estimation/: Implementation of channel estimation and reference signal for subcarrier spacings 1.25 und 7.5 kHz
+* phy/ch_estimation/: Implementation of channel estimation and reference signal for subcarrier spacings 1.25 and 7.5 kHz
 * phy/dft/: FFT for subcarrier spacings 1.25 and 7.5 kHz
 * phy/phch/: MIB1-MBMS extension
 * phy/phch/: support for subcarrier spacings 1.25 and 7.5 kHz
 * phy/sch/: BER-calculation added
-* phy/ue/: Dynamic selection of sample rate / number of PRB to support sample files and FeMBMB-Radioframestructure (1 + 39)
+* phy/ue/: Dynamic selection of sample rate / number of PRB to support sample files and FeMBMS-Radioframestructure (1 + 39)
 * asn1: Support for subcarrier_spacing_mbms_r14
 
 ## Installation
@@ -173,7 +173,7 @@ For changes to take effect, *Receive Process* needs to be restarted: `` sudo sys
 
 ### Background Process
 The RP runs manually or as a background process (daemon).
-If the process terminates due to an error, it is automatically restarted. With systemd, execution, automatic start and manual restart of the process can be configured or triggered (systemctrl enable / disable / start / stop / restart). 
+If the process terminates due to an error, it is automatically restarted. With systemd, execution, automatic start and manual restart of the process can be configured or triggered (systemctl enable / disable / start / stop / restart). 
 Starting, stopping and configuring autostart for *rp*: The standard systemd mechanisms are used to control *rp*.
 
 | Command| Result |
@@ -185,7 +185,7 @@ Starting, stopping and configuring autostart for *rp*: The standard systemd mech
 |  `` systemctl disable rp `` | Enable autostart, rp will be started automatically after reboot |
 
 ### Manual start/stop
-If autostart is disabled, the process can be started in terminal using `rp` (ideally with superuser privileges, to allow for execution at reale time scheduling priority). This will start the *rp* with default log level (info). *Receive Process* can be used with the following OPTIONs:
+If autostart is disabled, the process can be started in terminal using `rp` (ideally with superuser privileges, to allow execution at real time scheduling priority). This will start the *rp* with default log level (info). *Receive Process* can be used with the following OPTIONs:
 
 | Option | | Description |
 | ------------- |---|-------------|
@@ -204,15 +204,15 @@ If autostart is disabled, the process can be started in terminal using `rp` (ide
 
 Before capturing or running a sample file, make sure that *Receive Process* isn't running in background. If it is, stop *Receive Process* with ``systemctl stop rp``.
 
-### Capture a sample files
+### Capture a sample file
 
 In order to capture sample files, you need to have a reception of a 5G BC signal.
 
-Run the command ``rp -w "PathToSample/samplefile.raw"`` to capture the raw I/Q data.
+Run the command ``rp -w "PathToSample/samplefile.raw"`` to capture the raw I/Q data from the SDR.
 
 ### Run a sample file
 
-If you like to start *Receive Process* with a downloaded sample file (see [sample files](sample-files)), you can enter the following command:
+If you like to start *Receive Process* with a downloaded sample file (see [sample files](../sample-files)), you can run the following command:
 
 ``rp -f "PathToSample/samplefile.raw" -b 10``
 
@@ -241,19 +241,19 @@ GPSD_OPTIONS=""
 
 ### Logging measurement data to a CSV file
 
-#### Configuration
+#### Configuration for measurement file
 
 Is in ``/etc/rp.conf``:
 
 ```` 
 measurement_file:
 {
-  enabled: true; #if false, measurments are not captured in file
+  enabled: true; # if false, measurments are not captured in file
   file_path: "/tmp/rp_measurements.csv";
   interval_secs: 5;
   gpsd:
   {
-    enabled: true; #if false, logging without GPS timestamp, latitude and longitude
+    enabled: true; # if false, logging without GPS timestamp, latitude and longitude
     host: "localhost";
     port: "2947";
   }
@@ -319,7 +319,7 @@ For a better overview you can open the syslog file with a filter to only see log
 ``cat /var/log/syslog | grep "rp"``
 
 ## Configuration
-### Config File
+### Config file
 
 The config file for *Receive Process* is located in ``/etc/rp.config``. The file contains configuration parameters for:
 * SDR
@@ -334,7 +334,7 @@ sdr:
   filter_bandwidth_hz =  10000000;
   search_sample_rate =    7680000;
 
-  normalized_gain = 0.4; #Antenna gain can be set between 0.0 ... 1.0
+  normalized_gain = 0.4; # Antenna gain can be set between 0.0 ... 1.0
   antenna = "LNAW";
 
   ringbuffer_size_ms = 200;
@@ -374,7 +374,7 @@ measurement_file:
 }
 ````
 ### RestAPI
-RestAPI is supported to show and change configuration of the *Receive Process*. Also the OBECA.GUI process is accessing the API to collect display information.
+RestAPI is supported to show and change configuration of the *Receive Process*. Also the [OBECA.GUI](../GUI) process is accessing the API to collect display information.
 
 The API is only accessible when *Receive Process* is running. 
 #### API commands
@@ -391,7 +391,7 @@ When using the self-signed certificate, you can for example access the API with 
 
 #### Changing the bound interface and port
 
-The API listens on port 3000 on all available interface (0.0.0.0) by default. To change this, modify the the URL string in ``/etc/rp.conf`` and restart *Receive Process*.
+The API listens on port 3000 on all available interface (0.0.0.0) by default. To change this, modify the URL string in ``/etc/rp.conf`` and restart *Receive Process*.
 
 E.g., bind to only the loopback interface and listen on port 4455:
 ````
@@ -445,11 +445,11 @@ restful_api:
 
 When api_key.enabled is set to *true* in the configuration file, requests are only allowed if they contain a matching bearer token in their Authorization header:
 
-```` Authorization: Bearer 106cd60-76c8-4c37-944c-df21aa690c1e ````
+`` Authorization: Bearer 106cd60-76c8-4c37-944c-df21aa690c1e ``
 
 You can test this by using curl (or wget) and setting the appropriate header:
 
-```` curl -X GET --header 'Authorization: Bearer c106c-76c8-4c37-944c-df21aa690c1e' http://<IP>:<Port>/rp-api/status ```` or
+`` curl -X GET --header 'Authorization: Bearer 106cd60-76c8-4c37-944c-df21aa690c1e' http://<IP>:<Port>/rp-api/status `` or
 
 `` wget -q --header='Authorization: Bearer 106cd60-76c8-4c37-944c-df21aa690c1e' http://<IP>:<Port>/rp-api/status -O - ``
 

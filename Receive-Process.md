@@ -212,7 +212,7 @@ Run the command ``rp -w "PathToSample/samplefile.raw"`` to capture the raw I/Q d
 
 ### Run a sample file
 
-If you like to start *Receive Process* with a downloaded sample file (see [sample files](../sample-files)), you can run the following command:
+If you like to start *Receive Process* with a downloaded sample file (see [sample files](sample-files)), you can run the following command:
 
 ``rp -f "PathToSample/samplefile.raw" -b 10``
 
@@ -374,7 +374,7 @@ measurement_file:
 }
 ````
 ### RestAPI
-RestAPI is supported to show and change configuration of the *Receive Process*. Also the [OBECA.GUI](../GUI) process is accessing the API to collect display information.
+RestAPI is supported to show and change configuration of the *Receive Process*. Also the [OBECA.GUI](GUI) process is accessing the API to collect display information.
 
 The API is only accessible when *Receive Process* is running. 
 #### API commands

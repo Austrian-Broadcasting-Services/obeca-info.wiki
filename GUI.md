@@ -9,7 +9,7 @@ The *GUI* builds an optional part of OBECA. Its main task is to show output from
 In case you have any **questions**, need **support** during installation/running OBECA or simply want to **contribute** to the project, please contact **[obeca@ors.at](mailto:obeca.ors.at)**.
 ***
 ## How it works
-The purpose of the *GUI* is to collect and display useful information from the *Receive Process*, *Gateway Process* and *Application Process*. It also enables use cases were OBECA is used for simple measurements (e.g., mobile measurements), as standalone device (e.g., set top box, mobile phone/tablet showcase). *GUI Process* consists of three tabs, one for each process.
+The purpose of the *GUI* is to collect and display useful information from the *Receive Process*, *Gateway Process* and *Application Process*. It also enables use cases were OBECA is used for simple measurements (e.g., mobile measurements) or as a standalone device (e.g., set top box, mobile phone/tablet showcase). *GUI Process* consists of three tabs, one for each process.
 Data from the *Receive Process* are collected by using the RestAPI of the *Receive Process*.
 
 ## Installation
@@ -29,9 +29,10 @@ DISPLAY=:0 python3 obeca-gui.py
 > **_NOTE:_**  *GUI* is using the *Receive Process* API to collect information. If you are using a different port or https for the *Receive Process* please change the API calls in ``obeca-gui.py``
 
 ## Adaptation
-*GUI Process* mainly consists of phyton code ``obeca-gui.py`` and a css ``obeca-gui.css`` file to arrange and the collect the output.
+*GUI Process* mainly consists of phyton code ``obeca-gui.py`` and a css ``obeca-gui.css`` file to arrange and collect the output.
 
 ## Screenshots
-Below are some screenshots how the GUI looks like on a 7" touch display.
-<p align="center"><img src="https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/gui-screen-empty.png"></p>
-<p align="center"><img src="https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/gui-screen-data.png"></p>
+Below are some screenshots showing what the GUI looks like on a 7" touch display.
+<p align="center"><img src="https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/obeca-gui-0.png"></p>
+<p align="center"><img src="https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/obeca-gui-1.png"></p>
+

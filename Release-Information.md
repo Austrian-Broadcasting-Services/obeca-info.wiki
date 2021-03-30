@@ -31,20 +31,20 @@
 <a name="plan"></a>
 ## Release Plan
 ### End of April 2021
-#### OBECA.rp v1.1
+#### OBECA.rp
 * Extended SDR support via [SoapySDR API](https://github.com/pothosware/SoapySDR/wiki) ([supported SDRs]())
 * Additional SDR: [Dektec DTA-2131](https://www.dektec.com/products/PCIe/DTA-2131/) SDR PCIe card
 * Rel16: PBCH Repetition, Aggregation Level 16, CFI-Indicator in MIB-MBMS​
 
-#### OBECA.gp v0.9
+#### OBECA.gp
 * Payloads: + HLS/DASH native
 * Cache & collect
 
-#### OBECA.ap v0.9
+#### OBECA.ap
 * Play RTP via VLC
 * Play HLS/DASH /w open-source player and website directly hosted on OBECA
 
-#### OBECA.obeca-gui v1.1
+#### OBECA.obeca-gui
 * Gateway Process - Service Information​: RTP, DASH, HLS Information​
 * Application Process - Click ‘n play: player for RTP Payload​, website with HLS/DASH player
 

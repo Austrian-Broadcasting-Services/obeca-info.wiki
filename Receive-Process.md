@@ -22,19 +22,19 @@ The main components of the *Receive Process* are implemented as modules for a be
 * Reception of I / Q data from the Lime SDR Mini, for test purposes the real data can be replaced with data from a previously recorded sample file 
 * PHY: synchronization, OFDM demodulation, channel estimation, decoding of the physical control and user data channels 
 * MAC: evaluation of DCI , CFI, SIB and MIB. Decoding of MCCH and MTCH 
-* Read out settings from the configuration file. Read in again during operation when signal USR1 is received 
+* Read out settings from the configuration file
 * RLC / GW: Receipt of MTCH data, output on tun network interface 
 * Rest API Server: provides an HTTP server for the RESTful API 
-* Logging of status messages. Close and reopen the files when receiving Signal HUP.
+* Logging of status messages via syslog
 
 <p align="center"><img src="https://github.com/Austrian-Broadcasting-Services/OBECA/blob/main/media/modules-rp.png"></p>
 
 ### OBECA uses srsLTE as library
 The *Receive Process* is implemeted as a standalone C++ application which uses some parts of the [srsLTE](https://github.com/srsLTE/srsLTE) library. In order to use FeMBMS, functional extensions and adjustments in srsLTE are necessary:
-* phy/ch_estimation/: Implementation of channel estimation and reference signal for df 1.25 und 7.5 kHz
-* phy/dft/: FFT for df 1.25 and 7.5 kHz
+* phy/ch_estimation/: Implementation of channel estimation and reference signal for subcarrier spacings 1.25 und 7.5 kHz
+* phy/dft/: FFT for subcarrier spacings 1.25 and 7.5 kHz
 * phy/phch/: MIB1-MBMS extension
-* phy/phch/: support for df 1.25 and 7.5 kHz
+* phy/phch/: support for subcarrier spacings 1.25 and 7.5 kHz
 * phy/sch/: BER-calculation added
 * phy/ue/: Dynamic selection of sample rate / number of PRB to support sample files and FeMBMB-Radioframestructure (1 + 39)
 * asn1: Support for subcarrier_spacing_mbms_r14
@@ -172,7 +172,7 @@ MCAST_ROUTE_TARGET="eno1"
 For changes to take effect, *Receive Process* needs to be restarted: `` sudo systemctl restart rp ``
 
 ### Background Process
-The RP runs manually or as a background process (daemon) and works purely interrupt-driven when receiving data from the SDR.
+The RP runs manually or as a background process (daemon).
 If the process terminates due to an error, it is automatically restarted. With systemd, execution, automatic start and manual restart of the process can be configured or triggered (systemctrl enable / disable / start / stop / restart). 
 Starting, stopping and configuring autostart for *rp*: The standard systemd mechanisms are used to control *rp*.
 
@@ -185,7 +185,7 @@ Starting, stopping and configuring autostart for *rp*: The standard systemd mech
 |  `` systemctl disable rp `` | Enable autostart, rp will be started automatically after reboot |
 
 ### Manual start/stop
-If autostart is disabled, the process can be started in terminal using `rp` (with user privileges). This will start the *rp* with default log level (info). *Receive Process* can be used with the following OPTIONs:
+If autostart is disabled, the process can be started in terminal using `rp` (ideally with superuser privileges, to allow for execution at reale time scheduling priority). This will start the *rp* with default log level (info). *Receive Process* can be used with the following OPTIONs:
 
 | Option | | Description |
 | ------------- |---|-------------|
@@ -223,7 +223,7 @@ If you like to start *Receive Process* with a downloaded sample file (see [sampl
 
 *Receive Process* relies on GPSD (https://gpsd.gitlab.io/gpsd/) for GPS data aquisition.
 
-Please follow the setup instruction for gpsd the configure it for your GPS receiver: https://gpsd.gitlab.io/gpsd/installation.html
+Please follow the setup instruction for gpsd to configure it for your GPS receiver: https://gpsd.gitlab.io/gpsd/installation.html
 
 Usually, this should boil down to:
 - ``sudo apt install libgps-dev gpsd``
@@ -237,7 +237,7 @@ DEVICES="/dev/ttyACM0"
 GPSD_OPTIONS=""
 ````
 - Adding gpsd to the *dialout* group: `` sudo usermod -a -G dialout gpsd``
-- Checking if everything works with one of the client applications, e.g. `cgps (sudo apt install gpsd-clients)`. This should show position data.
+- Checking if everything works with one of the client applications, e.g. `cgps` (can be installed with `sudo apt install gpsd-clients`). This should show position data.
 
 ### Logging measurement data to a CSV file
 
@@ -250,6 +250,7 @@ measurement_file:
 {
   enabled: true; #if false, measurments are not captured in file
   file_path: "/tmp/rp_measurements.csv";
+  interval_secs: 5;
   gpsd:
   {
     enabled: true; #if false, logging without GPS timestamp, latitude and longitude
@@ -259,7 +260,7 @@ measurement_file:
 }
 ````
 
-You can modify the location of the created file here and enable/disable GPS.
+You can modify the location of the created file here, set the interval in which measurement lines are written to it, and enable/disable GPS.
 
 #### File format
 
@@ -337,14 +338,14 @@ sdr:
   antenna = "LNAW";
 
   ringbuffer_size_ms = 200;
-  reader_thread_priority_rt = 50; #Own thread for collecting I/Q data from SDR, with highest priority 
+  reader_thread_priority_rt = 50; # I/Q data reception from the SDR runs in a separate thread, which should have highest priority 
 }
 
 phy:
 {
   threads = 4;
-  thread_priority_rt = 10;
-  main_thread_priority_rt = 20;
+  thread_priority_rt = 10;  # priority of the frame processing threads
+  main_thread_priority_rt = 20;  # priority of the main run loop
 }
 
 restful_api:
@@ -363,6 +364,7 @@ measurement_file:
 {
   enabled: true;
   file_path: "/tmp/rp_measurements.csv";
+  interval_secs: 5;
   gpsd:
   {
     enabled: true;

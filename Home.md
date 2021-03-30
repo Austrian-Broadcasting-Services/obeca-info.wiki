@@ -22,5 +22,5 @@ In case you have any **questions**, need **support** during installation/running
 ***
 ## Quickstart
 1. Check the [hardware & SDR requirements](Hardware-Requirements) (see our [reference setups](Hardware-Requirements#reference-setups))
-3. [Install](Receive-Process#installation) the *Receive Process* (optional: [install](GUI-Process#installation) the *GUI Process*)
-4. [Run](Receive-Process#run-the-receive-process) the *Receive Process* (optional: [use](GUI-Process#run-the-gui-process) the *GUI Process*)
+3. [Install](Receive-Process#installation) the *Receive Process* (optional: [install](GUI#installation) the *GUI Process*)
+4. [Run](Receive-Process#run-the-receive-process) the *Receive Process* (optional: [use](GUI#run-the-gui) the *GUI Process*)

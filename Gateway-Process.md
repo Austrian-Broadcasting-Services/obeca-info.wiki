@@ -1,4 +1,4 @@
-The *Gateway Process* presents the heart of OBECA. Its main task is to provide the best available content to the (internal or external) application at any time. If available, it combines content from (mobile) broadband, WiFi with the 5G BC content from the *Receiver Process* using an advanced decision logic. The content is presented to the applications in form of an intelligent edge cache ready for pick up via http(s).
+The *Gateway Process* presents the heart of OBECA. Its main task is to provide the best available content to the (internal or external) application at any time. If available, it combines content from (mobile) broadband, WiFi with the 5G BC content from the *Receive Process* using an advanced decision logic. The content is presented to the applications in form of an intelligent edge cache ready for pick up via http(s).
 
 <p align="center"><img src="https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/concept-gp.png"></p>
 

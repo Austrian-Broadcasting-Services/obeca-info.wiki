@@ -113,6 +113,7 @@ git submodule update
 
 mkdir build && cd build
 ````
+> **_NOTE:_** You need to have a GitHub user with a private/public key pair to clone the repository. For more details on private/public key go to your GitHub account -> Settings -> SSH and GPG keys 
 
 #### Build setup
 `` cmake -DCMAKE_INSTALL_PREFIX=/usr -GNinja .. ``
@@ -128,6 +129,8 @@ Alternatively, to configure a debug build:
 
 The application installs a systemd unit and some helper scripts for setting up the TUN network interface and multicast routing.
 
+Create a user named "ofr" for correct pre-configuration of receive process: `` sudo useradd ofr ``
+
 To start the application as a background daemon:
 `` sudo systemctl start rp ``
 
@@ -142,7 +145,7 @@ sudo systemctl start rp
 sudo systemctl stop rp  
 ````
 
-After this, you can start it manully from the _build_ directory created in the prvious step, e.g.:
+After this, you can start it manually from the _build_ directory created in the previous step, e.g.:
 
 `` rp -l 2 ``
 

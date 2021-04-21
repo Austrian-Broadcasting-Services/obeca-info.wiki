@@ -40,10 +40,23 @@ The *Receive Process* is implemeted as a standalone C++ application which uses s
 * asn1: Support for subcarrier_spacing_mbms_r14
 
 ## Installation
-
 ### Installation using Binaries
-As a pre-requisite, Lime Suite needs to be built from source at a specific commit. Please follow these steps to do so:
+#### OS
+
+The build was tested and verified on Ubuntu 20.04 LTS (64 bit).
+
+#### Installing dependencies
+
+````
+sudo apt update
+sudo apt install ssh g++ git libboost-atomic-dev libboost-thread-dev libboost-system-dev libboost-date-time-dev libboost-regex-dev libboost-filesystem-dev libboost-random-dev libboost-chrono-dev libboost-serialization-dev libwebsocketpp-dev openssl libssl-dev ninja-build libspdlog-dev libmbedtls-dev libboost-all-dev libconfig++-dev libsctp-dev libfftw3-dev vim libcpprest-dev libusb-1.0-0-dev net-tools smcroute python-psutil python3-pip clang-tidy gpsd gpsd-clients libgps-dev
+sudo snap install cmake --classic
+sudo pip3 install cpplint
+````
+
 #### Installing LimeSuite
+As a pre-requisite, Lime Suite needs to be built from source at a specific commit. Please follow these steps to do so:
+
 ````
 cd ~
 git clone https://github.com/myriadrf/LimeSuite.git

@@ -20,6 +20,13 @@ git clone --recurse-submodules git@github.com:Austrian-Broadcasting-Services/obe
 cd obeca-gui/
 DISPLAY=:0 python3 obeca-gui.py
 ````
+
+or alternatively, if you [imported the apt.bitstem.com repository](Receive-Process#Installing-Binaries):
+````
+sudo apt update
+sudo apt install obeca-gui
+````
+
 ## Run the *GUI*
 
 ````

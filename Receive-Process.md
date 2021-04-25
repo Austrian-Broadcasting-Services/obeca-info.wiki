@@ -27,7 +27,7 @@ The main components of the *Receive Process* are implemented as modules for a be
 * Rest API Server: provides an HTTP server for the RESTful API 
 * Logging of status messages via syslog
 
-<p align="center"><img src="https://github.com/Austrian-Broadcasting-Services/OBECA/blob/main/media/modules-rp.png"></p>
+<p align="center"><img src="https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/modules-rp.png"></p>
 
 ### OBECA uses srsLTE as library
 The *Receive Process* is implemeted as a standalone C++ application which uses some parts of the [srsLTE](https://github.com/srsLTE/srsLTE) library. In order to use FeMBMS, functional extensions and adjustments in srsLTE are necessary:

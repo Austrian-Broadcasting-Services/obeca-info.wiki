@@ -87,7 +87,7 @@ sudo apt install soapysdr-module-bladerf
 
 ##### Other SDRs
 
-While we've only tested with Lime- and Blade-SDRs, Soapy supports a wide range of SDR devices, which should therefore also be usable with OBECA if the support the high bandwidth/sample rates required for FeMBMS decoding.
+While we've only tested with Lime- and Blade-SDRs, Soapy supports a wide range of SDR devices, which should therefore also be usable with OBECA if they support the high bandwidth/sample rates required for FeMBMS decoding.
 You can find more info on device support at https://github.com/pothosware/SoapySDR/wiki
 
 Running ``apt search soapysdr-module`` lists all available modules.
@@ -191,7 +191,8 @@ If autostart is disabled, the process can be started in terminal using `rp` (ide
 | Option | | Description |
 | ------------- |---|-------------|
 |  `` -b `` | `` --file-bandwidth=BANDWIDTH `` | If decoding data from a sample file, specify the channel bandwidth of the recorded data in MHz here (e.g. 5) |
-|  `` -c `` | `` --config=FILE `` | Configuration file (default: /etc/rp.conf) |
+|  `` -c `` | `` --config=FILE `` | Configuration file (default: /etc/obeca.conf) |
+|  `` -d `` | `` --sdr_devices `` | Prints a list of all available SDR devices |
 |  `` -f `` | `` --sample-file=FILE `` | Sample file in 4 byte float interleaved format to read I/Q data from. <br />If present, the data from this file will be decoded instead of live SDR data.<br /> The channel bandwidth must be specified with the --file-bandwidth flag, and<br /> the sample rate of the file must be suitable for this bandwidth. |
 |  ``  -l `` | `` --log-level=LEVEL  `` | Log verbosity: 0 = trace, 1 = debug, 2 = info, 3 = warn, 4 = error, 5 = critical, 6 = none. Default: 2. |
 |  `` -p `` | `` --override_nof_prb `` | Override the number of PRB received in the MIB |
@@ -244,7 +245,7 @@ GPSD_OPTIONS=""
 
 #### Configuration for measurement file
 
-Is in ``/etc/rp.conf``:
+Is in ``/etc/obeca.conf``:
 
 ```` 
 measurement_file:
@@ -322,7 +323,7 @@ For a better overview you can open the syslog file with a filter to only see log
 ## Configuration
 ### Config file
 
-The config file for *Receive Process* is located in ``/etc/rp.config``. The file contains configuration parameters for:
+The config file for *Receive Process* is located in ``/etc/obeca.config``. The file contains configuration parameters for:
 * SDR
 * Physical (thread settings)
 * RestAPI (see chapter <a href="#RestAPI">RestAPI</a>)
@@ -335,8 +336,9 @@ sdr:
   filter_bandwidth_hz =  10000000;
   search_sample_rate =    7680000;
 
-  normalized_gain = 0.4; # Antenna gain can be set between 0.0 ... 1.0
-  antenna = "LNAW";
+  normalized_gain = 40.0; # Antenna gain in dB, range depends on used SDR
+  antenna = "RX";
+  device_args = "driver=bladerf";
 
   ringbuffer_size_ms = 200;
   reader_thread_priority_rt = 50; # I/Q data reception from the SDR runs in a separate thread, which should have highest priority 
@@ -351,7 +353,7 @@ phy:
 
 restful_api:
 {
-  uri: "https://0.0.0.0:3000/rp-api/";
+  uri: "https://0.0.0.0:3010/rp-api/";
   cert: "/usr/share/obeca/cert.pem";
   key: "/usr/share/obeca/key.pem";
   api_key:
@@ -388,11 +390,11 @@ By default, the startup scripts for *rp* create a self-signed SSL certificate fo
 
 When using the self-signed certificate, you can for example access the API with the command
 
-``wget --no-check-certificate  -cq https://127.0.0.1:3000/rp-api/status -O -``.
+``wget --no-check-certificate  -cq https://127.0.0.1:3010/rp-api/status -O -``.
 
 #### Changing the bound interface and port
 
-The API listens on port 3000 on all available interface (0.0.0.0) by default. To change this, modify the URL string in ``/etc/rp.conf`` and restart *Receive Process*.
+The API listens on port 3010 on all available interface (0.0.0.0) by default. To change this, modify the URL string in the config file and restart *Receive Process*.
 
 E.g., bind to only the loopback interface and listen on port 4455:
 ````
@@ -407,18 +409,18 @@ restful_api:
 
 #### Switching to http (no SSL)
 
-To disable the SSL handshake, change the URL string in ``/etc/rp.conf`` to start with "http://" and restart rp.
+To disable the SSL handshake, change the URL string in the config file to "http://" and restart rp.
 ````
 restful_api:
 {
-  uri: "http://0.0.0.0:3000/rp-api/";
+  uri: "http://0.0.0.0:3010/rp-api/";
  <....>
 }
 ````
 
 #### Using custom certificates
 
-You can use a 'real' certificate (e.g. obtained through Let's Encrypt) by adjusting the certificate and key file locations in ``/etc/rp.conf``
+You can use a 'real' certificate (e.g. obtained through Let's Encrypt) by adjusting the certificate and key file locations in the config file.
 
 ````
 restful_api:

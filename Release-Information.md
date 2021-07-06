@@ -30,7 +30,7 @@
 ***
 <a name="plan"></a>
 ## Release Plan
-### End of April 2021
+### July 2021
 #### OBECA.rp
 * Extended SDR support via [SoapySDR API](https://github.com/pothosware/SoapySDR/wiki) ([supported SDRs]())
 * Additional SDR: [Dektec DTA-2131](https://www.dektec.com/products/PCIe/DTA-2131/) SDR PCIe card
@@ -38,6 +38,7 @@
 
 #### OBECA.gp
 * Payloads: + HLS/DASH native
+* FLUTE/ALC library (new implementation for encoding and decoding)
 * Cache & collect
 
 #### OBECA.ap

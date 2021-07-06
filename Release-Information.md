@@ -7,7 +7,7 @@
 # Release Plan
 ## July 2021
 ### OBECA.rp
-* Extended SDR support via [SoapySDR API](https://github.com/pothosware/SoapySDR/wiki) ([supported SDRs]())
+* Extended SDR support via [SoapySDR API](https://github.com/pothosware/SoapySDR/wiki)
 * Additional SDR: [Dektec DTA-2131](https://www.dektec.com/products/PCIe/DTA-2131/) SDR PCIe card
 * Rel16: PBCH Repetition, Aggregation Level 16, CFI-Indicator in MIB-MBMS​
 
@@ -37,7 +37,7 @@
 # Release Notes
 ## 06.07.2021
 ### OBECA.rp v1.1.0
-* Extended SDR support via [SoapySDR API](https://github.com/pothosware/SoapySDR/wiki) ([supported SDRs]()) 
+* Extended SDR support via [SoapySDR API](https://github.com/pothosware/SoapySDR/wiki) 
 * Extended API
 * Sample file recording improved
 * Faster build (disabled building of unused srsLTE applications)

@@ -17,9 +17,14 @@ The *GUI* was tested and verified on Ubuntu 20.04 LTS (64 bit).
 ````
 sudo apt install python3-psutil
 git clone --recurse-submodules git@github.com:Austrian-Broadcasting-Services/obeca-gui.git
+
 cd obeca-gui/
-DISPLAY=:0 python3 obeca-gui.py
+mkdir build && cd build
+
+cmake -DCMAKE_INSTALL_PREFIX=/usr -GNinja ..
+sudo ninja install
 ````
+
 
 or alternatively, if you [imported the apt.bitstem.com repository](Receive-Process#Installing-Binaries):
 ````
@@ -36,7 +41,7 @@ DISPLAY=:0 python3 obeca-gui.py
 > **_NOTE:_**  *GUI* is using the [*Receive Process* API](receive-process#restAPI) to collect information. If you are using a different port or https for the *Receive Process* please change the API calls in ``obeca-gui.py``
 
 ## Adaptation
-The *GUI* mainly consists of phyton code ``obeca-gui.py`` and a css ``obeca-gui.css`` file to arrange and collect the output.
+The *GUI* mainly consists of python code ``obeca-gui.py`` and a css ``obeca-gui.css`` file to arrange and collect the output.
 
 ## Screenshots
 Below are some screenshots showing what the GUI looks like on a 7" touch display.

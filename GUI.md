@@ -15,7 +15,8 @@ Data from the *Receive Process* are collected by using the RestAPI of the *Recei
 ## Installation
 The *GUI* was tested and verified on Ubuntu 20.04 LTS (64 bit).
 ````
-sudo apt install python3-psutil
+sudo apt install python3-psutil vlc
+sudo pip3 install python-vlc
 git clone --recurse-submodules git@github.com:Austrian-Broadcasting-Services/obeca-gui.git
 
 cd obeca-gui/

@@ -1,9 +1,7 @@
 The *Receive Process* builds the lower part of OBECA. Its main task is to convert a 5G BC input signal (received as I/Q raw data from the SDR) to Multicast IP packets on the output. The *Receive Process* can run as background process or can be started/stopped manually. Configuration can be done in the config file or via RestAPI. 
 
 * <a href="#how-it-works">How it works</a>
-* Installation
-  * <a href="#installation-using-binaries">Binaries</a>
-  * <a href="#build-from-source">Build from source</a>
+* <a href="#Installation">Installation</a>
 * <a href="#run-the-receive-process">Run the *Receive Process*</a>
 * <a href="#capture-and-running-of-sample-files">Capture and running of sample files</a>
 * <a href="#measurement-recording-and-gps">Measurement recording (and GPS)</a>
@@ -39,121 +37,25 @@ The *Receive Process* is implemeted as a standalone C++ application which uses s
 * phy/ue/: Dynamic selection of sample rate / number of PRB to support sample files and FeMBMS-Radioframestructure (1 + 39)
 * asn1: Support for subcarrier_spacing_mbms_r14
 
-## Installation
-### Installation using Binaries
-#### OS
-
-The build was tested and verified on Ubuntu 20.04 LTS (64 bit).
-
-#### Installing dependencies
-
-````
-sudo apt update
-sudo apt install ssh g++ git libboost-atomic-dev libboost-thread-dev libboost-system-dev libboost-date-time-dev libboost-regex-dev libboost-filesystem-dev libboost-random-dev libboost-chrono-dev libboost-serialization-dev libwebsocketpp-dev openssl libssl-dev ninja-build libspdlog-dev libmbedtls-dev libboost-all-dev libconfig++-dev libsctp-dev libfftw3-dev vim libcpprest-dev libusb-1.0-0-dev net-tools smcroute python-psutil python3-pip clang-tidy gpsd gpsd-clients libgps-dev
-sudo snap install cmake --classic
-sudo pip3 install cpplint
-````
-#### Installing SDR drivers
-
-OBECA uses SoapySDR to interface with SDR hardware. Please install the library, the dev headers and the module that matches your hardware.
-````
-sudo apt install libsoapysdr-dev soapysdr-tools
-````
-
-
-##### Using LimeSDR with Soapy
-
-Lime Suite needs to be built from source at a specific commit. *Do not* use the package available through apt, as the version it packages does not seem to work reliably with LimeSDR Minis and causes calibration errors and unreliable reception. Please follow these steps:
-
-````
-cd ~
-git clone https://github.com/myriadrf/LimeSuite.git
-cd LimeSuite/
-git checkout 28031bfcffe1e8fa393c7db88d4fe370fb4c67ea
-mkdir buildir
-cd buildir
-cmake -G Ninja ..
-ninja
-sudo ninja install
-sudo ldconfig
-````
-
-
-##### Using BladeRF with Soapy
-For BladeRF the relevant package is named *soapysdr-module-bladerf*. Install it by running:
-````
-sudo apt install soapysdr-module-bladerf
-````
-
-##### Other SDRs
-
-While we've only tested with Lime- and Blade-SDRs, Soapy supports a wide range of SDR devices, which should therefore also be usable with OBECA if they support the high bandwidth/sample rates required for FeMBMS decoding.
-You can find more info on device support at https://github.com/pothosware/SoapySDR/wiki
-
-Running ``apt search soapysdr-module`` lists all available modules.
-
-If you successfully (or unsuccessfully) try OBECA with another SDR, please let us know! 
-
-##### Checking SoapySDR installation
-
-Before continuing, please verify that your SDR is detected by running ``SoapySDRUtil --find``
-
-The output should show your device, e.g.:
-
-```` 
-######################################################
-##     Soapy SDR -- the SDR abstraction library     ##
-######################################################
-
-Found device 0
-  addr = 24607:1027
-  driver = lime
-  label = LimeSDR Mini [USB 2.0] 1D587FCA09A966
-  media = USB 2.0
-  module = FT601
-  name = LimeSDR Mini
-  serial = 1D587FCA09A966
-
-````
-
-#### Configuring the reverse path filter
-
-To avoid the kernel filtering away multicast packets received on the tunnel interface, the rp_filter needs to be disabled.
-
-````
-echo 0 >  /proc/sys/net/ipv4/conf/all/rp_filter
-echo 0 >  /proc/sys/net/ipv4/conf/default/rp_filter
-````
-
-You can check if the values are set correctly by running:
-
-````
-sysctl -ar 'rp_filter'
-````
-
-
-#### Installing Binaries
-If there is an internet connection available, the apt repository apt.bitstem.com can be used. To do this, the signature key must be imported once and the repo added to the sources for apt:
-````
-wget -O - -q https://bitstem.com/apt.bitstem.com.gpg.key | sudo apt-key add -
-echo "deb http://apt.bitstem.com/ubuntu testing main" | sudo tee -a /etc/apt/sources.list.d/bitstem.list
-````
-
-Install and update the receive process:
-````
-sudo apt update
-sudo apt install rp
-````
-#### Further open source software
+### Further open source software
 A list of other used open source software components can be found [here](https://github.com/Austrian-Broadcasting-Services/obeca-receive-process/blob/main/ATTRIBUTION_NOTICE).
 
+***
 
-### Build from source
+## Installation
 
-Please see [the README file in the receive process repository.](https://github.com/Austrian-Broadcasting-Services/obeca-receive-process#readme)
+Installation of OBECA consists of 4 simple steps:
+1. Install dependencies
+2. Install SDR drivers
+3. Building the Receive Process
+4. Post installation configuration
+
+Please see [the README file in the receive process repository](https://github.com/Austrian-Broadcasting-Services/obeca-receive-process#readme) for the installation guide.
+
+***
 
 ## Run the *Receive Process*
-The configuration for the *Receive Process* can be changed in the <a href="#config-file">configuration file</a>.
+The configuration for the *Receive Process* (center frequency, gain, ports for api, ...) can be changed in the <a href="#config-file">configuration file</a>.
 ###  Multicast Routing
 
 The *rp* application outputs all received packets on a tunnel (*tun*) network interface. The kernel can be configured to route multicast packets arriving on this internal interface to a network interface, so they are streamed into the local network.
@@ -201,6 +103,11 @@ If autostart is disabled, the process can be started in terminal using `rp` (ide
 |  `` -? `` | `` --help `` | Give this help list |
 |  `` -V `` | `` --version `` | Print program version |
 
+### Example screenshot
+Click [here](https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/v1.1.0_Console_rp.PNG) for an example on what the console output should look like when running the *Receive Process* manually.
+
+***
+
 <a name="samplefiles"></a>
 ## Capture and running of sample files
 
@@ -218,7 +125,9 @@ If you like to start *Receive Process* with a downloaded sample file (see [sampl
 
 ``rp -f "PathToSample/samplefile.raw" -b 10``
 
-**Notice:** ``-b 10`` represents the used bandwith when the sample file was captured (see <a href="#Manual-startstop">Manual start/stop</a>). So for a 5 MHz bandwidth sample file you need to adjust the command to ``-b 5``
+> **Notice:** ``-b 10`` represents the used bandwith when the sample file was captured (see <a href="#Manual-startstop">Manual start/stop</a>). So for a 5 MHz bandwidth sample file you need to adjust the command to ``-b 5``
+
+***
 
 ## Measurement recording (and GPS)
 ### Configuring a GPS mouse
@@ -310,6 +219,9 @@ If there are more MCHs, they are appended at the end of the line:
 2021-02-26T15:10:28;48.392428;16.104939;2021-02-26T15:10:28;22.102150;4;0.000000;0.000000;2;0.000000;-;0;9;0.000000;-;
 2021-02-26T15:10:34;48.392428;16.104939;2021-02-26T15:10:34;22.894867;4;0.000000;0.000000;2;0.000000;-;0;9;0.000000;-;
 ````
+
+***
+
 ## Logfiles
 
 System and *Receive Process* information are logged in the ``/var/log/syslog`` file. 
@@ -319,6 +231,8 @@ The log entries in the syslog file are based on the configured log level (see ch
 For a better overview you can open the syslog file with a filter to only see logging from *Receive Process*:
 
 ``cat /var/log/syslog | grep "rp"``
+
+***
 
 ## Configuration
 ### Config file

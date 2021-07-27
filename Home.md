@@ -8,11 +8,12 @@ Open Broadcast Edge Cache Appliance (OBECA) is a platform to
 
 More general information about 5G Broadcast can be found on the homepage of <a href="https://www.ors.at/en/5g-broadcast/" target="_blank">Austrian Broadcasting Services</a>.
 
-OBECA consists of four different repositories:
+OBECA consists of five different repositories:
 * **[Receive Process](Receive-Process)** [Repository](https://github.com/Austrian-Broadcasting-Services/obeca-receive-process) [v1.1.0](Release-Information)
-* **[Gateway Process](Gateway-Process)** [not released yet](Release-Information)
+* **[Gateway Process](Gateway-Process)** [Repository](https://github.com/Austrian-Broadcasting-Services/obeca-gateway-process) [v0.9.0](Release-Information)
 * **[Application Process](Application-Process)** [not released yet](Release-Information)
-* **[Basic GUI](GUI)** [Repository](https://github.com/Austrian-Broadcasting-Services/obeca-gui) [v1.1.0](Release-Information)
+* **[GUI](GUI)** [Repository](https://github.com/Austrian-Broadcasting-Services/obeca-gui) [v1.1.0](Release-Information)
+* **[Webinterface](Webinterface)** [not released yet](Release-Information)
 
 <p align="center"><img src="https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/concept.png"></p>
 
@@ -22,5 +23,9 @@ In case you have any **questions**, need **support** during installation/running
 ***
 ## Quickstart
 1. Check the [hardware & SDR requirements](Hardware-Requirements) (see our [reference setups](Hardware-Requirements#reference-setups))
-3. [Install](Receive-Process#installation) the *Receive Process* (optional: [install](GUI#installation) the *GUI*)
-4. [Run](Receive-Process#run-the-receive-process) the *Receive Process* (optional: [use](GUI#run-the-gui) the *GUI*)
+2. [Install](Receive-Process#installation) the *Receive Process*
+3. [Install](Gateway-Process#installation) the *Gateway Process* (in case your payload contains HLS or DASH)
+3. Optional: 
+   * [Install](GUI#installation) the *GUI* (in case you use a display for OBECA)
+   * Install the *Webinterface* (in case you connect via local network to OBECA)
+4. [Run](Receive-Process#run-the-receive-process) the *Receive Process* - optional: [*Gateway Process*](Gateway-Process#run-the-gateway-process), [*GUI*](GUI#run-the-gui), *Webinterface*

@@ -8,9 +8,13 @@ If you want to be sure that everything is working, we recommend to use our refer
 ## Supported SDR
 To use OBECA in a live setup a SDR (software defined radio) is required.
 
-Currently, OBECA *[Receive Process](Receive-Process)* supports only the [LimeSDR Mini](https://limemicro.com/products/boards/limesdr-mini/) which has to be connected via USB3 to the computer and to your antenna via SMA connector. LimeSDR Mini can be ordered at [CrowdSupply](https://www.crowdsupply.com/lime-micro/limesdr-mini/)  for around 160 EUR.
+OBECA *[Receive Process](Receive-Process)* supports [SoapyAPI](https://github.com/pothosware/SoapySDR/wiki), thus any supported SDR should work with OBECA (please keep in mind that not every SDR hardware is sufficient for receiving an 5G Broadcast signal (e.g. bandwidth, sample rate...)).
 
-With the [upcoming release](Release-Information), OBECA *Receive Process* will support [SoapyAPI](https://github.com/pothosware/SoapySDR/wiki). Thus, many other SDRs will be supported.
+We recommend using a [LimeSDR Mini](https://limemicro.com/products/boards/limesdr-mini/) or [BladeRF 2.0 Micro XA4](https://www.nuand.com/product/bladeRF-xA4). Each has to be connected via USB3 to the computer and to your antenna via SMA connector. 
+* LimeSDR Mini can be ordered e.g. at [CrowdSupply](https://www.crowdsupply.com/lime-micro/limesdr-mini/)  for around 160 EUR
+* BladeRF can be ordered e.g. at [nuand](https://www.nuand.com/product/bladeRF-xA4) for around 480 EUR.
+
+> **Note** If you are using another SDR, please let us know that we can update the list above. Drop us a mail [obeca@ors.at](mailto:obeca@ors.at).
 
 > **Note** If you only want to test with sample files, a SDR is NOT required.
 
@@ -36,7 +40,7 @@ The full specification of the Intel NUC can be found [here](https://ark.intel.co
 
 If you want to fully integrate the SDR into the NUC as seen on the picture above: [OBECA ORS casing](https://github.com/johannmika/obeca-ors-casing)
 #### Testcases
-OBECA/ORS system was tested live, with sample files, with bandwidths 5, 8 and 10 MHz, SCS 1.25 and 7.5 kHz and modulation coding schemes (MCS) 1-26 with multiple services (RTP, HLS). Max CPU (2 services, 10 MHz, MCS26) was below 60%.
+OBECA/ORS system was tested live, with sample files, with bandwidths 3, 5, 6, 7, 8 and 10 MHz, SCS 1.25 and 7.5 kHz and modulation coding schemes (MCS) 1-26 with multiple services (RTP, HLS). Max CPU (2 services, 10 MHz, MCS26) was below 60%.
 ### VM
 #### Specs
 Ubuntu 20 with Hyper-V on Windows 10.

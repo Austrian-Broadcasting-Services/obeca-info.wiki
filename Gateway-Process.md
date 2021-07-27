@@ -7,7 +7,7 @@ The *Gateway Process* presents the heart of OBECA. Its main task is to provide t
 
 <p align="center"><img src="https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/concept-gp.png"></p>
 
-> **Status**: The specific parts of the *Gateway Process*, especially outer interfaces and the surrounding environment is currently subject of investigation of the project team.  The project team targets to use as much as possible from existing specifications and concepts (3GPP, DVB,...) for the *Gateway Process*.  A less scientific approach consisting of a cache for HLS and DASH 5G BC content is planned for the [upcoming release](release-information) to enable OTT applications via 5G BC.
+> **Status**: The specific parts of the *Gateway Process*, especially outer interfaces and the surrounding environment is currently subject of investigation of the project team.  The project team targets to use as much as possible from existing specifications and concepts (3GPP, DVB,...) for the *Gateway Process*.  
 
 ## How it works
 * In the current release 0.9.x the *Gateway Process* uses the UDP multicast IP packets from the *Receive Process*.

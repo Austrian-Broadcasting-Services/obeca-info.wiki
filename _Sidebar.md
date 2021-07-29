@@ -3,7 +3,7 @@
 [Gateway Process](Gateway-Process)<br />
 [Application Process](Application-Process)<br />
 [GUI](GUI)<br />
-Webinterface<br /><br />
+[Webinterface](Webinterface)<br /><br />
 [Hardware, OS & SDR](Hardware-Requirements)<br />
 [Sample Files](Sample-Files)<br />
 [Code Documentation](https://austrian-broadcasting-services.github.io/obeca-receive-process/)<br />

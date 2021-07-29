@@ -84,8 +84,8 @@ Starting, stopping and configuring autostart for *rp*: The standard systemd mech
 |  `` systemctl start rp `` | Manually start the process |
 |  `` systemctl stop rp `` | Manually stop the process |
 |  `` systemctl status rp `` | Show process status |
-|  `` systemctl enable rp `` | Disable autostart, rp will no be started after reboot |
-|  `` systemctl disable rp `` | Enable autostart, rp will be started automatically after reboot |
+|  `` systemctl disable rp `` | Disable autostart, rp will not be started after reboot |
+|  `` systemctl enable rp `` | Enable autostart, rp will be started automatically after reboot |
 
 ### Manual start/stop
 If autostart is disabled, the process can be started in terminal using `rp` (ideally with superuser privileges, to allow execution at real time scheduling priority). This will start the *rp* with default log level (info). *Receive Process* can be used with the following OPTIONs:

@@ -15,6 +15,7 @@ The *Gateway Process* presents the heart of OBECA. Its main task is to provide t
 * The *Gateway Process* includes a web-cache server and each service is available like an CDN publishing point including manifest and segment files.
 * Information how to access the endpoints (e.g. URL to manifest.m3u8 or manifest.mpd) can be found on the corresponding Gateway tab in the *GUI* or *Webinterface*.
 > **Note:** The FLUTE/ALC decoder is available as an independent repository (library) [here](https://github.com/Austrian-Broadcasting-Services/libflute) and includes encoding/decoding functionalities.
+
 ## Installation
 Installation of the *Gateway Process* consists of 2 steps:
 1. Install dependencies
@@ -23,6 +24,32 @@ Installation of the *Gateway Process* consists of 2 steps:
 Please see [the README file in the gateway process repository](https://github.com/Austrian-Broadcasting-Services/obeca-gateway-process#readme) for the installation guide.
 
 ## Run the Gateway Process
+The configuration for the *Gateway Process* (file paths, max file age, api ports, ...) can be changed in the <a href="#config-file">configuration file</a>. 
+When starting, the *Gateway Process* listens to the local [tun interface](https://github.com/Austrian-Broadcasting-Services/obeca-info/wiki/Receive-Process#multicast-routing). Received multicast packets from the *Receive Process* are FLUTE decoded and the files are stored in the cache.
+
+### Background process
+The *Gateway Process* runs manually or as a background process (daemon).
+If the process terminates due to an error, it is automatically restarted. With systemd, execution, automatic start and manual restart of the process can be configured or triggered (systemctl enable / disable / start / stop / restart). 
+Starting, stopping and configuring autostart for *gw*: The standard systemd mechanisms are used to control *gw*:
+
+| Command| Result |
+| ------------- |-------------|
+|  `` systemctl start gw `` | Manually start the process in background |
+|  `` systemctl stop gw `` | Manually stop the background process |
+|  `` systemctl status gw `` | Show process status |
+|  `` systemctl disable gw `` | Disable autostart, gw will not be started after reboot |
+|  `` systemctl enable gw `` | Enable autostart, gw will be started automatically after reboot |
+
+### Manual start/stop
+After [installing](https://github.com/Austrian-Broadcasting-Services/obeca-gateway-process#readme) the *Gateway Process* you can start the process manually in the terminal using the command ``gw``. This will start the *gw* with default log level (info). *Gateway Process* can be used with the following OPTIONs:
+
+| Option | | Description |
+| ------------- |---|-------------|
+|  `` -c `` | `` --config=FILE `` | Configuration file (default: /etc/obeca.conf) |
+|  `` -i `` | `` --interface=IF `` | IP address of the interface to bind flute receivers to (default: 192.168.180.10) |
+|  `` -l `` | `` --log-level=LEVEL  `` | Log verbosity: 0 = trace, 1 = debug, 2 = info, 3 = warn, 4 = error, 5 = critical, 6 = none. Default: 2. |
+|  `` -? `` | `` --help `` | Give this help list |
+|  `` -V `` | `` --version `` | Print program version |
 
 ## Configuration
 ### Config file

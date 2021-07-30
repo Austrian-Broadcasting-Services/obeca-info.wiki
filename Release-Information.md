@@ -7,21 +7,10 @@
 # Release Plan
 ## August 2021
 ### OBECA.rp
-* Additional SDR: [Dektec DTA-2131](https://www.dektec.com/products/PCIe/DTA-2131/) SDR PCIe card
 * Rel16: PBCH Repetition, Aggregation Level 16, CFI-Indicator in MIB-MBMS​
 
 ### OBECA.gp
-* Payloads: + HLS/DASH native
-* FLUTE/ALC library (new implementation for encoding and decoding)
-* Cache & collect
-
-### OBECA.ap
-* Play RTP via VLC
-* Play HLS/DASH /w open-source player and website directly hosted on OBECA
-
-### OBECA.obeca-gui
-* Gateway Process - Service Information​: RTP, DASH, HLS Information​
-* Application Process - Click ‘n play: player for RTP Payload​, website with HLS/DASH player
+* Payloads: DASH native
 
 <a name="backlog"></a>
 # Backlog
@@ -29,11 +18,30 @@
 * Decision logic, advanced cache support, CMAF support
 * ROUTE support, DVB-I, MBMS-API, SCS 0.37 kHz and 15 kHz
 * Service Discovery
+* Additional SDR: [Dektec DTA-2131](https://www.dektec.com/products/PCIe/DTA-2131/) SDR PCIe card
 * ...
 
 
 <a name="releases"></a>
 # Release Notes
+## 28.07.2021
+### OBECA.gw v0.9.0
+* Receive multicast packets
+* Basic Flute/ALC Decoder
+* HLS support
+* caching HLS files on nginx
+
+### OBECA.Webinterface v1.0.0
+* Receive Process - SDR parameter: frequency, gain, sample rate, filter BW, buffer level, spectrum
+* Receive Process - System parameter: CPU, Mem, Network, CPU temp
+* Receive Process - Constellation diagrams, BLER, BER, MCS: PDSCH, PMCH/MCCH, PMCH/MTCH
+* Receive Process - Sync parameter: Sync status, CFO, Cell ID, PRM, Bandwidth, SCS (subcarrier-spacing)
+* Receive Process - Service information: MCH, MCS, TMGI, Multicast IP and Port
+* Gateway Process - Service Information​: RTP, DASH, HLS Information​
+* Application Process - Click ‘n play: Website with HLS.js/DASH.js player
+
+***
+
 ## 06.07.2021
 ### OBECA.rp v1.1.0
 * Extended SDR support via [SoapySDR API](https://github.com/pothosware/SoapySDR/wiki) 
@@ -48,6 +56,9 @@
 * Receive Process - Display CINR
 * Receive Process - Disabled verification of SSL certs, so self-signed certificates will work in https connections
 * Receive Process - Minor wording fixes
+* Gateway Process - Service Information​: RTP, DASH, HLS Information​
+* Application Process - Click ‘n play: player for RTP Payload​, website with HLS.js/DASH.js player
+***
 
 ## 29.3.2021
 ### OBECA.rp v1.0

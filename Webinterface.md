@@ -14,9 +14,10 @@ It consists of three tabs: Receive, Gateway and Application. All data is provide
 ***
 
 ## Installation
-Installation of the *Webinterface* consists of 2 steps:
+Installation of the *Webinterface* consists of 3 steps:
 1. Install dependencies
 2. Building the *Webinterface*
+3. Post installation configuration
 
 Please see [the README file in the Webinterface repository](https://github.com/Austrian-Broadcasting-Services/obeca-web-interface#readme) for the installation guide.
 

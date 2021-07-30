@@ -9,11 +9,11 @@ Open Broadcast Edge Cache Appliance (OBECA) is a platform to
 More general information about 5G Broadcast can be found on the homepage of <a href="https://www.ors.at/en/5g-broadcast/" target="_blank">Austrian Broadcasting Services</a>.
 
 OBECA consists of five different repositories:
-* **[Receive Process](Receive-Process)** [Repository](https://github.com/Austrian-Broadcasting-Services/obeca-receive-process) [v1.1.0](Release-Information)
-* **[Gateway Process](Gateway-Process)** [Repository](https://github.com/Austrian-Broadcasting-Services/obeca-gateway-process) [v0.9.0](Release-Information)
-* **[Application Process](Application-Process)** [not released yet](Release-Information)
-* **[GUI](GUI)** [Repository](https://github.com/Austrian-Broadcasting-Services/obeca-gui) [v1.1.0](Release-Information)
-* **[Webinterface](Webinterface)** [not released yet](Release-Information)
+* **[Receive Process](Receive-Process)** [Repository](https://github.com/Austrian-Broadcasting-Services/obeca-receive-process) [v1.1.0](https://github.com/Austrian-Broadcasting-Services/obeca-info/wiki/Release-Information)
+* **[Gateway Process](Gateway-Process)** [Repository](https://github.com/Austrian-Broadcasting-Services/obeca-gateway-process) [v0.9.0](https://github.com/Austrian-Broadcasting-Services/obeca-info/wiki/Release-Information)
+* **[Application Process](Application-Process)** [not released yet](https://github.com/Austrian-Broadcasting-Services/obeca-info/wiki/Release-Information)
+* **[GUI](GUI)** [Repository](https://github.com/Austrian-Broadcasting-Services/obeca-gui) [v1.1.0](https://github.com/Austrian-Broadcasting-Services/obeca-info/wiki/Release-Information)
+* **[Webinterface](Webinterface)** [Repository](https://github.com/Austrian-Broadcasting-Services/obeca-web-interface) [v1.0.0](https://github.com/Austrian-Broadcasting-Services/obeca-info/wiki/Release-Information)
 
 <p align="center"><img src="https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/concept.png"></p>
 

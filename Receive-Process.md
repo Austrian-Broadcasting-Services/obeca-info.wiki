@@ -87,6 +87,39 @@ Starting, stopping and configuring autostart for *rp*: The standard systemd mech
 |  `` systemctl disable rp `` | Disable autostart, rp will not be started after reboot |
 |  `` systemctl enable rp `` | Enable autostart, rp will be started automatically after reboot |
 
+#### Troubleshooting: Insufficient permissions when trying to open SDR
+*Receive Process* daemon will run under the user ofr (the user created in the [post installation configuration](https://github.com/Austrian-Broadcasting-Services/obeca-receive-process#step-4-post-installation-configuration)). If this user doesn't have enough permissions to open a SDR through the USB port, you might get the following error when starting *rp* in the background:
+````
+obeca@NUC:~$ sudo systemctl status rp
+
+rp[10368]: OBECA rp v1.1.0 starting up
+< ... >
+[WARNING @ host/libraries/libbladeRF/src/backend/usb/libusb.c:529] Found a bladeRF via VID/PID, but could not open it due to insufficient permissions.
+[ERROR] bladerf_open_with_devinfo() returned -7 - No device(s) available
+< ... >
+Process: 10240 ExecStart=/usr/bin/rp (code=dumped, signal=ABRT)
+````
+
+To solve this issue simply change the user and group in the corresponding systemd service file (``sudo vi /lib/systemd/system/rp.service``) 
+from ofr
+````
+< ... >
+[Service]
+< ... >
+User=ofr
+Group=ofr
+< ... >
+````
+to **your** Ubuntu user (which is obeca in this example).
+````
+< ... >
+[Service]
+< ... >
+User=obeca
+Group=obeca
+< ... >
+````
+
 ### Manual start/stop
 If autostart is disabled, the process can be started in terminal using `rp` (ideally with superuser privileges, to allow execution at real time scheduling priority). This will start the *rp* with default log level (info). *Receive Process* can be used with the following OPTIONs:
 

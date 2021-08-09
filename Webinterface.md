@@ -14,10 +14,11 @@ It consists of three tabs: Receive, Gateway and Application. All data is provide
 ***
 
 ## Installation
-Installation of the *Webinterface* consists of 3 steps:
+Installation of the *Webinterface* consists of 4 steps:
 1. Install dependencies
 2. Building the *Webinterface*
 3. Post installation configuration
+4. Run the *Webinterface*
 
 Please see [the README file in the Webinterface repository](https://github.com/Austrian-Broadcasting-Services/obeca-web-interface#readme) for the installation guide.
 
@@ -32,11 +33,9 @@ cd obeca-web-interface
 node app.js 
 ````
 
-By default it will start at port 3000.
+You can access the Webinterface through the nginx server on port 80 in your browser: `` http://<ip address> ``. If *Receive Process* is running, the *OBECA Webinterface* gets its information about the *Receive Process* through the API. Click [here](https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/Webiface_rp.PNG) for an example screenshot.
 
-You can access the Webinterface through your browser: `` http://<ip address>:3000 ``. If the *Receive Process* is running, the OBECA Webinterface gets its information about the *Receive Process* through the API. Click [here](https://github.com/Austrian-Broadcasting-Services/obeca-info/blob/main/media/Webiface_rp.PNG) for an example screenshot.
-
-### Background process
+### Background process (**recommended**)
 The OBECA Webinterface can also be configured to run in background (as a daemon). Therefore the ExecStart path needs to be adjusted to the right app.js application.
 
 **Step 1:** Get the right path to your app.js file 

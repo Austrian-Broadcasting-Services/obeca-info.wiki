@@ -270,7 +270,7 @@ For a better overview you can open the syslog file with a filter to only see log
 ## Configuration
 ### Config file
 
-The config file for *Receive Process* is located in ``/etc/obeca.config``. The file contains configuration parameters for:
+The config file for *Receive Process* is located in ``/etc/obeca.conf``. The file contains configuration parameters for:
 * SDR
 * Physical (thread settings)
 * RestAPI (see chapter <a href="#RestAPI">RestAPI</a>)

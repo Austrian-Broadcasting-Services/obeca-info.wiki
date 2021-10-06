@@ -1,3 +1,5 @@
+**Important note: The OBECA project is currently transferred to the <a href="https://github.com/5G-MAG/Documentation-and-Architecture">5G-MAG Reference Tools</a> on Github (further development is planned to be done in 5G-MAG RT only). General information : https://www.5g-mag.com/reference-tools**
+
 # Welcome to the OBECA project<a name="to-the-top"></a>
 
 Open Broadcast Edge Cache Appliance (OBECA) is a platform to

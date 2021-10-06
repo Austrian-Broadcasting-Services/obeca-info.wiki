@@ -1,1 +1,3 @@
 In case you have any questions, need support or want to contribute to the project, please contact **[obeca@ors.at](mailto:obeca@ors.at)**.
+
+**Important note: The OBECA project is currently transferred to the <a href="https://github.com/5G-MAG">5G-MAG Reference Tools</a> on Github (further development is planned to be done in 5G-MAG RT only). General information : https://www.5g-mag.com/reference-tools**
